@@ -5,20 +5,20 @@
 const CONFIG = {
   // --- REPLACE THESE IMAGES WITH YOUR OWN CAPYBARA PNGs (floating stickers) ---
   capybaras: [
-    'assets/capybara/capybara-1.png',
-    'assets/capybara/capybara-2.png',
-    'assets/capybara/capybara-3.png',
-    'assets/capybara/ballon.png',
+    'capybara/capybara-1.png',
+    'capybara/capybara-2.png',
+    'capybara/capybara-3.png',
+    'capybara/ballon.png',
     
-    // 'assets/capybara/capybara-4.png',   <- add more here
+    // 'capybara/capybara-4.png',   <- add more here
   ],
 
   // --- BACKGROUND MUSIC ---
-  // REPLACE assets/music/birthday-song.mp3 WITH YOUR OWN MP3 (same filename), or change the path here.
-  music: { src: 'assets/btob.mp3', volume: 0.6, loop: true },
+  // REPLACE music/birthday-song.mp3 WITH YOUR OWN MP3 (same filename), or change the path here.
+  music: { src: 'btob.mp3', volume: 0.6, loop: true },
 
   // --- BOOK: 10 album + letter spreads ---------------------------------------
-  // Photos: assets/photos/album-01.jpg ... album-30.jpg (3 per page) — REPLACE THESE FILES
+  // Photos: photos/album-01.jpg ... album-30.jpg (3 per page) — REPLACE THESE FILES
   // or change the paths below. Edit each caption/title/text freely.
   spreads: [
     { caption: 'Anna', title: 'Message,',
@@ -89,7 +89,7 @@ const CONFIG = {
 
   // --- FINAL GIFT CARD ---------------------------------------------------------
   gift: {
-    photo: 'assets/gift/gift-photo.jpg',          // REPLACE THIS IMAGE WITH YOUR OWN PHOTO
+    photo: 'gift/gift-photo.jpg',          // REPLACE THIS IMAGE WITH YOUR OWN PHOTO
     title: 'Happy Birthday, Han Nagyeong! ♡',
     text: "enjoy your ㄹㅈㄷ day lindayang!!",
   },
@@ -258,7 +258,7 @@ const photoExtensions = [
 ];
 
 const photoPath = n =>
-  `assets/photos/album-${String(n).padStart(2, '0')}.${photoExtensions[n - 1]}`;
+  `photos/album-${String(n).padStart(2, '0')}.${photoExtensions[n - 1]}`;
 function face(cls, html) { const d = document.createElement('div'); d.className = 'face ' + cls; d.innerHTML = html; return d; }
 function albumHTML(i) {
   const s = CONFIG.spreads[i], b = i * 3 + 1;
@@ -272,21 +272,21 @@ function letterHTML(i) {
 const introHTML = `<div class="center-page intro">
   <div class="big-emoji">🍰</div>
   <h3>Happy Birthday,</h3><h2>Han Nagyeong!</h2>
-  <img class="page-capy" src="assets/capybara/capy.png" alt=""><!-- REPLACE WITH YOUR CAPYBARA -->
+  <img class="page-capy" src="capybara/capy.png" alt=""><!-- REPLACE WITH YOUR CAPYBARA -->
 </div>`;
-const dedicationHTML = `<div class="center-page"><img class="page-capy" src="assets/capybara/capy-2.png" alt=""><!-- REPLACE WITH YOUR CAPYBARA -->
+const dedicationHTML = `<div class="center-page"><img class="page-capy" src="capybara/capy-2.png" alt=""><!-- REPLACE WITH YOUR CAPYBARA -->
   <p>A cute book<br>made just for</p><h3 style="font-size:2.2em;font-weight:400;color:var(--lav-d)">Linda Nagyeong ♡</h3></div>`;
-const frontCoverHTML = `<div class="center-page"><img class="page-capy" src="assets/capybara/capybara-2.png" alt=""><!-- REPLACE WITH YOUR CAPYBARA -->
+const frontCoverHTML = `<div class="center-page"><img class="page-capy" src="capybara/capybara-2.png" alt=""><!-- REPLACE WITH YOUR CAPYBARA -->
   <h3>Happy Birthday</h3><h2>Han Nagyeong</h2><div class="kr"></div><div class="open-hint">Open it juseyo✦</div></div>`;
 const finalHTML = `<div class="center-page"><div class="big-emoji">💜</div><p>You reached the last page.<br>Thank you for being you,<br>Nagyeong.</p>
-  <img class="page-capy" src="assets/capybara/capybara-3.png" alt=""><!-- REPLACE WITH YOUR CAPYBARA --></div>`;
+  <img class="page-capy" src="capybara/capybara-3.png" alt=""><!-- REPLACE WITH YOUR CAPYBARA --></div>`;
 const endHTML = `<div class="center-page"><h3 style="font-size:2.6em;font-weight:400;color:var(--lav-d)">The End</h3><p>…or maybe<br>just the beginning ✦</p></div>`;
 
 function buildBook() {
   const el = $('#book'), anchor = $('#corner-l');
   // static pieces: cover/left page 0 (also becomes the closing cover) and right base
   const cover = document.createElement('div'); cover.className = 'leaf cover';
-  cover.append(face('front', dedicationHTML), face('back cover-back', '<img src="assets/capybara/capybara-1.png" alt="">'));
+  cover.append(face('front', dedicationHTML), face('back cover-back', '<img src="capybara/capybara-1.png" alt="">'));
   cover.querySelector('.face.back').style.transform = 'rotateY(180deg)';
   cover.classList.add('closed');
   el.insertBefore(cover, anchor); book.cover = cover;
